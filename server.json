@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "dev.worldgeo/mcp",
+  "description": "WorldGEO official MCP server for Generative Engine Optimization (GEO) auditing (Princeton KDD 2024 8-point QA, 23 AI crawlers, Schema.org v30, llms.txt), China AI Three-Layer Compliance Gate, and free 48-hour AI visibility baseline booking.",
+  "repository": {
+    "url": "https://github.com/worldgeo/worldgeo-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://www.worldgeo.dev/mcp/",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@worldgeo/mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

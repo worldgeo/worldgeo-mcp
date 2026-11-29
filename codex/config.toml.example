@@ -1,0 +1,13 @@
+# WorldGEO MCP Server — OpenAI Codex CLI Configuration Example
+# Append this block to ~/.codex/config.toml (global) or .codex/config.toml (project-scoped)
+
+[mcp_servers.worldgeo]
+type = "stdio"
+command = "npx"
+args = ["-y", "@worldgeo/mcp", "serve"]
+
+# Or, if running from a local git clone:
+# [mcp_servers.worldgeo]
+# type = "stdio"
+# command = "node"
+# args = ["/path/to/worldgeo-mcp/bin/worldgeo-mcp.mjs", "serve"]

@@ -1,0 +1,83 @@
+{
+  "name": "@worldgeo/mcp",
+  "version": "1.0.0",
+  "description": "WorldGEO open-source MCP server, CLI & Claude Code / OpenAI Codex plugin for GEO (Generative Engine Optimization) auditing, China AI Three-Layer Compliance scanning, Schema.org v30 / llms.txt generation, and free 48-hour AI visibility baseline booking.",
+  "type": "module",
+  "main": "./src/mcp-server.mjs",
+  "types": "./types/index.d.ts",
+  "bin": {
+    "worldgeo-mcp": "./bin/worldgeo-mcp.mjs"
+  },
+  "exports": {
+    ".": {
+      "import": "./src/mcp-server.mjs",
+      "types": "./types/index.d.ts"
+    },
+    "./brand": "./src/brand.mjs",
+    "./auditor": "./src/geo-auditor.mjs",
+    "./crawlers": "./src/crawler-auditor.mjs",
+    "./compliance": "./src/china-compliance.mjs",
+    "./schema": "./src/schema-and-llms.mjs",
+    "./baseline": "./src/baseline-client.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "types/",
+    "skills/",
+    "commands/",
+    "agents/",
+    "codex/",
+    ".claude-plugin/",
+    ".mcp.json",
+    "plugin.json",
+    "server.json",
+    "smithery.yaml",
+    "AGENTS.md",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node ./bin/worldgeo-mcp.mjs serve",
+    "test": "node --test test/*.test.mjs",
+    "lint": "node --check bin/worldgeo-mcp.mjs && node --check src/brand.mjs && node --check src/html-parser.mjs && node --check src/geo-auditor.mjs && node --check src/crawler-auditor.mjs && node --check src/schema-and-llms.mjs && node --check src/china-compliance.mjs && node --check src/baseline-client.mjs && node --check src/mcp-server.mjs && node --check src/cli.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "geo",
+    "generative-engine-optimization",
+    "ai-search",
+    "china-ai",
+    "deepseek",
+    "doubao",
+    "kimi",
+    "chatgpt",
+    "perplexity",
+    "claude-code-plugin",
+    "codex-plugin",
+    "llms-txt",
+    "schema-org",
+    "pipl",
+    "worldgeo"
+  ],
+  "author": {
+    "name": "WorldGEO (Hangzhou Hongdong Data Technology Co., Ltd.)",
+    "email": "dylanford@worldgeo.dev",
+    "url": "https://www.worldgeo.dev/"
+  },
+  "homepage": "https://www.worldgeo.dev/mcp/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/worldgeo/worldgeo-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/worldgeo/worldgeo-mcp/issues",
+    "email": "dylanford@worldgeo.dev"
+  },
+  "license": "MIT"
+}
