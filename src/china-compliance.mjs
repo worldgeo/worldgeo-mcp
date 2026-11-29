@@ -205,7 +205,7 @@ export function scanChinaCompliance({ content = "", filePath = "", industry = "g
     "",
     `- **Source**: \`${source}\` | **Industry Profile**: \`${ind}\``,
     `- **Verdict**: **${verdict}** (HIGH: ${high} · MEDIUM: ${medium} · LOW: ${low})`,
-    `- **Standard**: ${BRAND.name} Three-Layer Compliance Gate v${PACKAGE_VERSION} (${BRAND.urls.brandSafety})`,
+    `- **Standard**: ${BRAND.name} Three-Layer Compliance Gate v${PACKAGE_VERSION} (${isZh ? BRAND.urls.brandSafetyCn : BRAND.urls.brandSafety})`,
     "",
   ];
 

@@ -335,7 +335,7 @@ export function renderGeoAuditMarkdown(r) {
     `- **Target**: \`${r.source}\``,
     r.http ? `- **HTTP Status**: \`${r.http.status}\` (\`${r.http.finalUrl}\`)` : null,
     `- **GEO Readiness Score**: **${r.score} / 100 (Grade ${r.grade})**`,
-    `- **Engine**: ${BRAND.name} Open Auditor v${PACKAGE_VERSION} (${BRAND.urls.mcp})`,
+    `- **Engine**: ${BRAND.name} Open Auditor v${PACKAGE_VERSION} (${isZh ? BRAND.urls.mcpCn : BRAND.urls.mcp})`,
     "",
     `## ${isZh ? "核心指标快照" : "Key Signals Snapshot"}`,
     `| Metric | Value |`,
