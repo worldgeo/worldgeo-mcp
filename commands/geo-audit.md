@@ -1,6 +1,6 @@
 ---
 description: Run WorldGEO's 100-point GEO & AI Crawler audit on a local page, static site directory, or live URL and optionally save GEO_AUDIT_REPORT.md.
-argument-hint: <url-or-file-path>
+argument-hint: "<url-or-file-path>"
 ---
 
 Run a complete WorldGEO Generative Engine Optimization (GEO) audit on `$ARGUMENTS` (or the current project's `index.html` if no argument is provided):

@@ -1,6 +1,6 @@
 ---
 description: Prepare 3–5 buyer prompts and book WorldGEO's free ($0) 48-hour live AI visibility baseline across China & global AI engines.
-argument-hint: [brand-name] [website-url]
+argument-hint: "[brand-name] [website-url]"
 ---
 
 Help the user request WorldGEO's **free ($0, no fixed diagnostic fee) 48-hour AI visibility baseline diagnosis** for `$ARGUMENTS`:

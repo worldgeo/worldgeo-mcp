@@ -1,6 +1,6 @@
 ---
 description: Generate clean Schema.org v30 @graph JSON-LD, canonical llms.txt, and apply P0/P1 GEO fixes to a page or static site.
-argument-hint: <target-page-or-site-dir>
+argument-hint: "<target-page-or-site-dir>"
 ---
 
 Auto-remediate technical GEO gaps for `$ARGUMENTS`:

@@ -13,6 +13,8 @@ import { scanChinaCompliance, generateChinaEntityLexicon } from "./china-complia
 import { requestWorldGeoBaseline } from "./baseline-client.mjs";
 import { startMcpStdioServer } from "./mcp-server.mjs";
 
+const BOOLEAN_FLAGS = new Set(["json", "live", "full", "write", "dry-run", "help", "version"]);
+
 function parseArgs(argv) {
   const positional = [];
   const flags = {};
@@ -23,6 +25,8 @@ function parseArgs(argv) {
       const eq = key.indexOf("=");
       if (eq >= 0) {
         flags[key.slice(0, eq)] = key.slice(eq + 1);
+      } else if (BOOLEAN_FLAGS.has(key)) {
+        flags[key] = true;
       } else if (i + 1 < argv.length && !argv[i + 1].startsWith("--")) {
         flags[key] = argv[++i];
       } else {

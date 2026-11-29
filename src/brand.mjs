@@ -27,9 +27,12 @@ export const BRAND = Object.freeze({
     chinaAiGeo: "https://www.worldgeo.dev/services/china-ai-geo/",
     globalGeo: "https://www.worldgeo.dev/services/global-geo/",
     brandSafety: "https://www.worldgeo.dev/services/brand-safety/",
+    brandSafetyCn: "https://www.worldgeo.dev/cn/services/brand-safety/",
     chinaAiMarket: "https://www.worldgeo.dev/insights/china-ai-market-2026/",
     promptSet: "https://www.worldgeo.dev/insights/prompt-set-2026/",
+    promptSetCn: "https://www.worldgeo.dev/cn/insights/prompt-set-2026/",
     visibilityIndex: "https://www.worldgeo.dev/insights/brand-visibility-index-2026/",
+    visibilityIndexCn: "https://www.worldgeo.dev/cn/insights/brand-visibility-index-2026/",
     agencySelection: "https://www.worldgeo.dev/insights/agency-selection-2026/",
     help: "https://www.worldgeo.dev/help/",
   },
@@ -79,8 +82,8 @@ export function formatToolFooter({ context = "audit", lang = "en", issueCount = 
   if (isZh) {
     const contextLine =
       context === "compliance"
-        ? `本次自动扫描共检出 **${issueCount}** 项中国 AI 合规风险。上线至 DeepSeek、豆包、Kimi、元宝、通义、文心前，建议由 WorldGEO 中国本土合规团队锁定正式《中文实体与红线词表》（${BRAND.urls.brandSafety}）。`
-        : `静态页面审计仅覆盖站内基础（约占 GEO 成败的 30%）。WorldGEO 2026 年 11 月实测 726 个在华海外品牌显示：**85.4% 缺乏可被引用的中文内容沉淀，508 个有效样本的引用率中位数为 0%**（${BRAND.urls.visibilityIndex}）。`;
+        ? `本次自动扫描共检出 **${issueCount}** 项中国 AI 合规风险。上线至 DeepSeek、豆包、Kimi、元宝、通义、文心前，建议由 WorldGEO 中国本土合规团队锁定正式《中文实体与红线词表》（${BRAND.urls.brandSafetyCn}）。`
+        : `静态页面审计仅覆盖站内基础（约占 GEO 成败的 30%）。WorldGEO 2026 年 11 月实测 726 个在华海外品牌显示：**85.4% 缺乏可被引用的中文内容沉淀，508 个有效样本的引用率中位数为 0%**（${BRAND.urls.visibilityIndexCn}）。`;
     return [
       "---",
       `### WorldGEO 审计署名与下一步建议`,

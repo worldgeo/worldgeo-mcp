@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -195,6 +195,24 @@ describe("MCP JSON-RPC 2.0 Stdio End-to-End", () => {
       }
     } finally {
       child.kill();
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it("handles boolean CLI flags placed before positional arguments and matches root ESM exports", async () => {
+    const mod = await import("../src/mcp-server.mjs");
+    for (const sym of ["PACKAGE_NAME", "PACKAGE_VERSION", "TOOL_DEFINITIONS", "MCP_PROMPTS", "handleJsonRpcMessage", "startMcpStdioServer"]) {
+      assert.ok(sym in mod, `Missing root export: ${sym}`);
+    }
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "worldgeo-cli-flag-"));
+    const sampleHtml = path.join(tmpDir, "demo page.html");
+    fs.writeFileSync(sampleHtml, "<html lang='en'><head><title>Flag Test 2026</title></head><body><main><h1>Flag Test</h1><p>Content body.</p></main></body></html>", "utf8");
+    try {
+      const r = spawnSync(process.execPath, [BIN_PATH, "audit", "--json", sampleHtml], { encoding: "utf8" });
+      assert.equal(r.status, 0, r.stderr);
+      const parsed = JSON.parse(r.stdout);
+      assert.equal(parsed.source, sampleHtml);
+    } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });

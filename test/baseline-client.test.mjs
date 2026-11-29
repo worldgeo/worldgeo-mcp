@@ -52,6 +52,8 @@ describe("Direction 5: Free 48-Hour AI Visibility Baseline Connector", () => {
     });
     assert.match(zh.markdown, /完全免费（¥0，不收固定诊断费），48 小时内交付/);
     assert.match(zh.markdown, /dylanford@worldgeo\.dev/);
+    assert.match(zh.markdown, /https:\/\/www\.worldgeo\.dev\/cn\/insights\/prompt-set-2026\//);
+    assert.match(zh.markdown, /https:\/\/www\.worldgeo\.dev\/cn\/insights\/brand-visibility-index-2026\//);
     assert.doesNotMatch(zh.markdown, /24\s*小时/);
   });
 

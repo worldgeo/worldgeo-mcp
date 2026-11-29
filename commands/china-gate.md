@@ -1,6 +1,6 @@
 ---
 description: Scan copy, Markdown, or HTML against WorldGEO's Three-Layer China AI Compliance Gate (PRC Advertising Law, sovereignty naming, PIPL & mainland blockers).
-argument-hint: <file-path-or-text> [industry: general|medical|food|finance|industrial]
+argument-hint: "<file-path-or-text> [industry: general|medical|food|finance|industrial]"
 ---
 
 Run WorldGEO's Three-Layer China AI Compliance Gate on `$ARGUMENTS`:

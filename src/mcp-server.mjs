@@ -6,6 +6,7 @@
 
 import readline from "node:readline";
 import { BRAND, MCP_RESOURCES, PACKAGE_NAME, PACKAGE_VERSION } from "./brand.mjs";
+export { PACKAGE_NAME, PACKAGE_VERSION };
 import { auditPageGeo } from "./geo-auditor.mjs";
 import { auditAiCrawlers } from "./crawler-auditor.mjs";
 import { generateGeoSchema, compileLlmsTxt } from "./schema-and-llms.mjs";

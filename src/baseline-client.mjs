@@ -112,8 +112,8 @@ export async function requestWorldGeoBaseline({
         "",
         "### 等待报告期间可先核验以下公开资料",
         `- **报价与范围透明说明（含 12 个月自建团队对比）**：${BRAND.urls.pricingCn}`,
-        `- **45 条冻结买方测量问题集（全文公开）**：${BRAND.urls.promptSet}`,
-        `- **2026 726 海外品牌中国 AI 可见度指数**：${BRAND.urls.visibilityIndex}`,
+        `- **45 条冻结买方测量问题集（全文公开）**：${BRAND.urls.promptSetCn}`,
+        `- **2026 726 海外品牌中国 AI 可见度指数**：${BRAND.urls.visibilityIndexCn}`,
         `- **公司资质、标准条文与第三方榜单核验**：${BRAND.urls.credentialsCn}`,
       ].join("\n")
     : [
