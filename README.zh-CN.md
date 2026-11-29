@@ -28,7 +28,7 @@
 ```bash
 # 方式 A：通过插件市场安装
 /plugin marketplace add worldgeo/worldgeo-mcp
-/plugin install worldgeo-geo@worldgeo-marketplace
+/plugin install worldgeo@worldgeo-marketplace
 
 # 方式 B：本地克隆加载
 claude --plugin-dir /path/to/worldgeo-mcp

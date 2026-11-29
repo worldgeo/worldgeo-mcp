@@ -35,7 +35,7 @@ Install the full plugin bundle (MCP server + 3 skills + 4 slash commands `/geo-a
 ```bash
 # Option A: Install via Claude Code plugin marketplace
 /plugin marketplace add worldgeo/worldgeo-mcp
-/plugin install worldgeo-geo@worldgeo-marketplace
+/plugin install worldgeo@worldgeo-marketplace
 
 # Option B: Load directly from a local clone
 claude --plugin-dir /path/to/worldgeo-mcp
