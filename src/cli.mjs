@@ -4,6 +4,7 @@
  * - Subcommands: audit, crawlers, compliance, lexicon, schema, llms, baseline.
  */
 
+import fs from "node:fs";
 import { BRAND, PACKAGE_NAME, PACKAGE_VERSION } from "./brand.mjs";
 import { auditPageGeo } from "./geo-auditor.mjs";
 import { auditAiCrawlers } from "./crawler-auditor.mjs";
@@ -105,7 +106,9 @@ export async function runCli(argv) {
     }
     case "compliance": {
       const arg = positional[1] || "";
-      const isFile = Boolean(flags.file) || (arg && !arg.includes("\n") && !arg.includes(" ") && arg.includes("."));
+      const isFile =
+        Boolean(flags.file) ||
+        Boolean(arg && !arg.includes("\n") && fs.existsSync(arg) && fs.statSync(arg).isFile());
       const out = scanChinaCompliance({
         filePath: typeof flags.file === "string" ? flags.file : isFile ? arg : "",
         content: typeof flags.text === "string" ? flags.text : isFile ? "" : arg,

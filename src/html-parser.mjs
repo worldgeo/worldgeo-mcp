@@ -173,11 +173,11 @@ export function parseHtmlDocument(rawHtml, pageUrl = "") {
     .map((m) => ({ attrs: parseAttributes(m[1]), text: stripTags(m[2]) }))
     .filter((p) => p.text.length >= 40);
 
-  // Images alt check
+  // Images alt check (WCAG: decorative alt="" is valid; flag only when alt attribute is omitted)
   const images = [...bodyHtml.matchAll(/<img\b([^>]*)>/gi)].map((m) => parseAttributes(m[1]));
   const imagesMissingAlt = images.filter((img) => {
     const ariaHidden = img["aria-hidden"] === "true";
-    return !ariaHidden && (!img.alt || !img.alt.trim());
+    return !ariaHidden && !("alt" in img);
   });
 
   // Links analysis
@@ -234,7 +234,7 @@ export function parseHtmlDocument(rawHtml, pageUrl = "") {
   }
   const duplicateInlineScripts = [...inlineScriptCounts.entries()].filter(([, c]) => c > 1);
 
-  const bylineMatches = [...bodyHtml.matchAll(/class="[^"]*\barticle-byline\b[^"]*"/gi)].length;
+  const bylineMatches = [...bodyHtml.matchAll(/class=["'](?:[^"']*\s)?article-byline(?:\s[^"']*)?["']/gi)].length;
   const spaShellOnlySignals =
     /<div\s+id="(?:root|app|__next)"\s*>\s*<\/div>/i.test(bodyHtml) && mainText.length < 300;
 

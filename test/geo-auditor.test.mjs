@@ -100,6 +100,15 @@ describe("Direction 1A: GEO Page Auditor", () => {
     assert.equal(res.grade, "A");
   });
 
+  it("does not miscount article-byline-* child classes or valid decorative alt='' images", () => {
+    const htmlWithBylineAndDecorativeImg = STRONG_HTML.replace(
+      "<p>Last Verified",
+      `<img src="/loader.svg" alt=""><p class="article-byline"><span class="article-byline-author">By Alex</span><span class="article-byline-sep">·</span></p><p>Last Verified`
+    );
+    const res = auditContent(htmlWithBylineAndDecorativeImg, { source: "byline.html" });
+    assert.equal(res.score, 100, `Expected score 100, got ${res.score}: ${JSON.stringify(res.issues)}`);
+  });
+
   it("writes a branded GEO_AUDIT_REPORT.md with WorldGEO URL, Dylan Ford contact, and 48h free baseline", async () => {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "worldgeo-audit-"));
     const htmlFile = path.join(tmpDir, "sample.html");
