@@ -6,5 +6,5 @@ startCommand:
   commandFunction: |-
     () => ({
       command: "npx",
-      args: ["-y", "@worldgeo/mcp", "serve"]
+      args: ["-y", "github:worldgeo/worldgeo-mcp", "serve"]
     })

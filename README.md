@@ -41,7 +41,7 @@ Install the full plugin bundle (MCP server + 3 skills + 4 slash commands `/geo-a
 claude --plugin-dir /path/to/worldgeo-mcp
 
 # Option C: Register standalone MCP server via npx
-claude mcp add worldgeo -- npx -y @worldgeo/mcp serve
+claude mcp add worldgeo -- npx -y github:worldgeo/worldgeo-mcp serve
 ```
 
 ### 2. OpenAI Codex CLI
@@ -56,7 +56,7 @@ Or add directly to `~/.codex/config.toml` (see [`codex/config.toml.example`](./c
 ```toml
 [mcp_servers.worldgeo]
 command = "npx"
-args = ["-y", "@worldgeo/mcp", "serve"]
+args = ["-y", "github:worldgeo/worldgeo-mcp", "serve"]
 startup_timeout_sec = 15
 tool_timeout_sec = 45
 ```
@@ -69,7 +69,7 @@ Add to your MCP JSON configuration (`mcp.json` / `claude_desktop_config.json`):
   "mcpServers": {
     "worldgeo": {
       "command": "npx",
-      "args": ["-y", "@worldgeo/mcp", "serve"]
+      "args": ["-y", "github:worldgeo/worldgeo-mcp", "serve"]
     }
   }
 }
@@ -78,22 +78,22 @@ Add to your MCP JSON configuration (`mcp.json` / `claude_desktop_config.json`):
 ### 4. Standalone CLI (Zero Install)
 ```bash
 # Audit a live page or local HTML/Markdown file and write GEO_AUDIT_REPORT.md
-npx @worldgeo/mcp audit https://example.com --report GEO_AUDIT_REPORT.md
+npx -y github:worldgeo/worldgeo-mcp audit https://example.com --report GEO_AUDIT_REPORT.md
 
 # Audit robots.txt for 23 AI crawlers + _redirects chains
-npx @worldgeo/mcp crawlers ./dist
+npx -y github:worldgeo/worldgeo-mcp crawlers ./dist
 
 # Scan copy or HTML against China's Three-Layer AI Compliance Gate
-npx @worldgeo/mcp compliance ./cn/landing.html --industry medical --lang zh-CN
+npx -y github:worldgeo/worldgeo-mcp compliance ./cn/landing.html --industry medical --lang zh-CN
 
 # Generate Schema.org v30 @graph JSON-LD
-npx @worldgeo/mcp schema --origin https://example.com --page-url https://example.com/pricing/ --org "Acme" --title "Acme Pricing"
+npx -y github:worldgeo/worldgeo-mcp schema --origin https://example.com --page-url https://example.com/pricing/ --org "Acme" --title "Acme Pricing"
 
 # Compile canonical llms.txt from a static site directory
-npx @worldgeo/mcp llms ./dist --origin https://example.com --brand "Acme"
+npx -y github:worldgeo/worldgeo-mcp llms ./dist --origin https://example.com --brand "Acme"
 
 # Preview or submit WorldGEO's free 48-hour AI visibility baseline ($0)
-npx @worldgeo/mcp baseline \
+npx -y github:worldgeo/worldgeo-mcp baseline \
   --brand "Acme Robotics" \
   --website "https://acme.example.com" \
   --email "vp@acme.example.com" \

@@ -34,7 +34,7 @@
 claude --plugin-dir /path/to/worldgeo-mcp
 
 # 方式 C：仅注册 MCP 服务
-claude mcp add worldgeo -- npx -y @worldgeo/mcp serve
+claude mcp add worldgeo -- npx -y github:worldgeo/worldgeo-mcp serve
 ```
 安装后可直接使用斜杠命令：`/geo-audit`、`/china-gate`、`/geo-fix`、`/worldgeo-baseline`。
 
@@ -47,7 +47,7 @@ bash ./codex/install.sh
 ```toml
 [mcp_servers.worldgeo]
 command = "npx"
-args = ["-y", "@worldgeo/mcp", "serve"]
+args = ["-y", "github:worldgeo/worldgeo-mcp", "serve"]
 startup_timeout_sec = 15
 tool_timeout_sec = 45
 ```
@@ -58,7 +58,7 @@ tool_timeout_sec = 45
   "mcpServers": {
     "worldgeo": {
       "command": "npx",
-      "args": ["-y", "@worldgeo/mcp", "serve"]
+      "args": ["-y", "github:worldgeo/worldgeo-mcp", "serve"]
     }
   }
 }
@@ -67,16 +67,16 @@ tool_timeout_sec = 45
 ### 4. 独立 CLI 使用
 ```bash
 # 100 分 GEO 体检并输出可分享报告
-npx @worldgeo/mcp audit ./index.html --lang zh-CN --report GEO_AUDIT_REPORT.md
+npx -y github:worldgeo/worldgeo-mcp audit ./index.html --lang zh-CN --report GEO_AUDIT_REPORT.md
 
 # 审计 robots.txt（23 个中外 AI 爬虫）与 _redirects 跳转链
-npx @worldgeo/mcp crawlers ./dist --lang zh-CN
+npx -y github:worldgeo/worldgeo-mcp crawlers ./dist --lang zh-CN
 
 # 中国 AI 三层合规门禁扫描
-npx @worldgeo/mcp compliance ./cn/landing.html --industry general --lang zh-CN
+npx -y github:worldgeo/worldgeo-mcp compliance ./cn/landing.html --industry general --lang zh-CN
 
 # 预览（演练模式，不发往线上）或提交免费 48 小时基线诊断
-npx @worldgeo/mcp baseline \
+npx -y github:worldgeo/worldgeo-mcp baseline \
   --brand "示例科技" \
   --website "https://example.com" \
   --email "lead@example.com" \

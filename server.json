@@ -7,15 +7,5 @@
     "source": "github"
   },
   "version": "1.0.0",
-  "websiteUrl": "https://www.worldgeo.dev/mcp/",
-  "packages": [
-    {
-      "registryType": "npm",
-      "identifier": "@worldgeo/mcp",
-      "version": "1.0.0",
-      "transport": {
-        "type": "stdio"
-      }
-    }
-  ]
+  "websiteUrl": "https://www.worldgeo.dev/mcp/"
 }

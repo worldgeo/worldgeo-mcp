@@ -4,7 +4,7 @@
 [mcp_servers.worldgeo]
 type = "stdio"
 command = "npx"
-args = ["-y", "@worldgeo/mcp", "serve"]
+args = ["-y", "github:worldgeo/worldgeo-mcp", "serve"]
 
 # Or, if running from a local git clone:
 # [mcp_servers.worldgeo]
