@@ -1,0 +1,22 @@
+{
+  "name": "worldgeo-marketplace",
+  "owner": {
+    "name": "WorldGEO",
+    "email": "dylanford@worldgeo.dev",
+    "url": "https://www.worldgeo.dev/"
+  },
+  "metadata": {
+    "description": "Official WorldGEO open-source GEO auditing, China AI Three-Layer Compliance Gate, and 48-hour free AI visibility baseline plugins for OpenAI Codex.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "worldgeo",
+      "description": "100-point GEO & Princeton KDD 2024 site auditor, 23-crawler AI robots.txt checker, China AI Three-Layer Compliance Gate, Schema.org v30 / llms.txt generator, and direct free 48-hour AI baseline booking.",
+      "version": "1.0.0",
+      "source": "./",
+      "category": "Developer Tools",
+      "tags": ["geo", "ai-search", "china-ai", "deepseek", "compliance", "pipl", "schema-org", "llms-txt"]
+    }
+  ]
+}

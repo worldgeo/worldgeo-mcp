@@ -1,0 +1,33 @@
+{
+  "name": "worldgeo",
+  "version": "1.0.0",
+  "description": "WorldGEO open-source GEO auditor, China AI Three-Layer Compliance Gate (Advertising Law, Geographic Naming, PIPL), Schema.org v30 / llms.txt compiler, and free 48-hour AI visibility baseline connector.",
+  "author": {
+    "name": "WorldGEO",
+    "email": "dylanford@worldgeo.dev",
+    "url": "https://www.worldgeo.dev/"
+  },
+  "homepage": "https://www.worldgeo.dev/mcp/",
+  "repository": "https://github.com/worldgeo/worldgeo-mcp",
+  "license": "MIT",
+  "keywords": [
+    "geo",
+    "generative-engine-optimization",
+    "china-ai",
+    "deepseek",
+    "doubao",
+    "kimi",
+    "chatgpt",
+    "perplexity",
+    "compliance",
+    "pipl",
+    "schema-org",
+    "llms-txt",
+    "worldgeo"
+  ],
+  "interface": {
+    "displayName": "WorldGEO — GEO & China AI Compliance",
+    "shortDescription": "Audit websites for DeepSeek, Doubao, Kimi, ChatGPT & Perplexity, scan China AI compliance red lines, and book a free 48h baseline.",
+    "category": "Developer Tools"
+  }
+}

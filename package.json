@@ -28,6 +28,8 @@
     "commands/",
     "agents/",
     "codex/",
+    ".agents/",
+    ".codex-plugin/",
     ".claude-plugin/",
     ".mcp.json",
     "plugin.json",
