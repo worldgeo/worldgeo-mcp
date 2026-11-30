@@ -1,0 +1,35 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "worldgeo",
+  "displayName": "WorldGEO",
+  "version": "1.0.0",
+  "description": "100-point GEO page & AI crawler auditor, China AI Three-Layer Compliance Gate, Schema v30 / llms.txt compiler, and free 48-hour AI visibility baseline.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "WorldGEO",
+    "url": "https://www.worldgeo.dev/"
+  },
+  "homepage": "https://www.worldgeo.dev/mcp/",
+  "repository": "https://github.com/worldgeo/worldgeo-mcp",
+  "keywords": [
+    "geo",
+    "generative-engine-optimization",
+    "ai-search",
+    "china-ai",
+    "deepseek",
+    "doubao",
+    "kimi",
+    "chatgpt",
+    "perplexity",
+    "compliance",
+    "pipl",
+    "schema-org",
+    "llms-txt",
+    "worldgeo"
+  ],
+  "suggestedPrompts": [
+    "Audit our landing page and robots.txt for ChatGPT, Perplexity, Claude, and DeepSeek readiness",
+    "Scan this Chinese copy against the Three-Layer China AI Compliance Gate before publishing",
+    "Help me prepare 3-5 buyer prompts and book WorldGEO's free 48-hour AI visibility baseline"
+  ]
+}
