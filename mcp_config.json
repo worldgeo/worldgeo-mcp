@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "worldgeo": {
+      "command": "npx",
+      "args": ["-y", "github:worldgeo/worldgeo-mcp", "serve"]
+    }
+  }
+}
