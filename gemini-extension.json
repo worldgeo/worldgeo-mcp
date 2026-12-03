@@ -1,0 +1,12 @@
+{
+  "name": "worldgeo",
+  "version": "1.0.1",
+  "description": "100-point GEO static HTML & 23-crawler AI robots.txt auditor, China AI Three-Layer Compliance Gate, and Schema.org v30 / llms.txt compiler.",
+  "contextFileName": "SKILL.md",
+  "mcpServers": {
+    "worldgeo": {
+      "command": "npx",
+      "args": ["-y", "@worldgeo/mcp", "serve"]
+    }
+  }
+}

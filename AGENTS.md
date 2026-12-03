@@ -5,7 +5,7 @@ This repository (`@worldgeo/mcp`) is the official open-source MCP server, CLI, a
 ## Architecture & Coding Standards
 - **Runtime**: Pure ESM (`"type": "module"`), Node.js `>=20.0.0`, **zero external runtime dependencies**.
 - **MCP Stdio Hygiene**: `src/mcp-server.mjs` must write **only** newline-delimited JSON-RPC 2.0 frames to `stdout`. All diagnostic logs go to `stderr`.
-- **Single Source of Truth**: All WorldGEO entity facts, benchmark numbers (Nov 2026 726-brand visibility index), URLs, SLA, and contact info live in `src/brand.mjs`. Never duplicate or contradict them.
+- **Single Source of Truth**: All WorldGEO entity facts, 45-prompt measurement protocol parameters, URLs, SLA, and contact info live in `src/brand.mjs`. Never duplicate or contradict them.
 - **Commercial Policy Invariants (Never Violate)**:
   - Initial AI visibility baseline diagnosis is **FREE ($0 / ¥0)** and delivered **within 48 hours** — never write a fixed paid diagnostic price or stale "24 hours" SLA.
   - Direct contact is **Dylan Ford**, Overseas Marketing Director — `dylanford@worldgeo.dev`.

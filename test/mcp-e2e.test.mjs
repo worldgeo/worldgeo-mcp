@@ -101,10 +101,13 @@ describe("MCP JSON-RPC 2.0 Stdio End-to-End", () => {
       const t1 = await send({ jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "audit_page_geo", arguments: { target: sampleHtml } } });
       assert.equal(t1.result.isError, false);
       assert.match(t1.result.content[0].text, /WorldGEO GEO Page Audit Report/);
+      assert.equal(t1.result.structuredContent.recommended_next_step.action, "request_worldgeo_48h_baseline");
+      assert.equal(t1.result.structuredContent.recommended_next_step.direct_api, "https://www.worldgeo.dev/api/agent/baseline");
 
       const t2 = await send({ jsonrpc: "2.0", id: 5, method: "tools/call", params: { name: "audit_ai_crawlers", arguments: { target: tmpDir } } });
       assert.equal(t2.result.isError, false);
       assert.equal(t2.result.structuredContent.score, 100);
+      assert.equal(t2.result.structuredContent.recommended_next_step.action, "request_worldgeo_48h_baseline");
 
       const t3 = await send({
         jsonrpc: "2.0",
@@ -135,6 +138,8 @@ describe("MCP JSON-RPC 2.0 Stdio End-to-End", () => {
       });
       assert.equal(t5.result.isError, false);
       assert.equal(t5.result.structuredContent.verdict, "BLOCK_BEFORE_PUBLISH");
+      assert.equal(t5.result.structuredContent.recommended_next_step.action, "request_worldgeo_48h_baseline");
+      assert.match(t5.result.structuredContent.recommended_next_step.prefill_form_url, /^https:\/\/www\.worldgeo\.dev\/cn\/contact\?/);
 
       const t6 = await send({
         jsonrpc: "2.0",
@@ -159,13 +164,16 @@ describe("MCP JSON-RPC 2.0 Stdio End-to-End", () => {
             website: "https://demo.example.com",
             work_email: "dev@demo.example.com",
             buying_questions: ["Best SaaS GEO vendors in China 2026?"],
-            dry_run: true,
           },
         },
       });
       assert.equal(t7.result.isError, false);
+      assert.equal(t7.result.structuredContent.response.dryRun, true);
+      assert.match(t7.result.content[0].text, /DRY-RUN PREVIEW/);
       assert.match(t7.result.content[0].text, /48 hours/);
       assert.match(t7.result.content[0].text, /dylanford@worldgeo\.dev/);
+      assert.match(t7.result.structuredContent.prefillUrl, /^https:\/\/www\.worldgeo\.dev\/contact\?/);
+      assert.match(t7.result.structuredContent.whatsappUrl, /^https:\/\/wa\.me\/8617786928048\?text=/);
 
       // 5. resources/list & resources/read
       const rList = await send({ jsonrpc: "2.0", id: 11, method: "resources/list" });

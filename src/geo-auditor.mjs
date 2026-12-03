@@ -166,7 +166,7 @@ export function auditContent(rawContent, { source = "inline", url = "", lang = "
   );
 
   // 8. Princeton QA #7 — Visible Last Updated & 90-Day Freshness (8 pts)
-  const hasVisibleUpdated = /(?:Last\s+(?:Verified\s+&\s+)?Updated|Updated\s*:?\s*202\d|最后(?:核验)?更新|更新日期|修订于\s*202\d)/i.test(doc.visibleText);
+  const hasVisibleUpdated = /(?:Last\s+(?:Verified(?:\s*&\s*Updated)?|Updated)|Updated\s*:?\s*202\d|最后(?:核验)?(?:更新)?[：:\s]*202\d|最后(?:核验)?更新|更新日期|修订于\s*202\d)/i.test(doc.visibleText);
   const hasDateModifiedLd = doc.jsonLdBlocks.some((b) => b.valid && JSON.stringify(b.data).includes('"dateModified"'));
   record(
     "freshness-signals",
@@ -223,7 +223,7 @@ export function auditContent(rawContent, { source = "inline", url = "", lang = "
 
     // 10. Canonical, Hreflang BCP-47, Title/Meta & Hygiene (10 pts)
     const invalidHreflangs = doc.hreflangs.filter((h) => !isValidBcp47(h.hreflang));
-    const hasYear2026 = /2026/.test(doc.title);
+    const hasYear2026 = /202[6-9]/.test(doc.title);
     const descLen = doc.description.length;
     const hygieneIssues = [];
     if (!doc.canonical) hygieneIssues.push("missing canonical");

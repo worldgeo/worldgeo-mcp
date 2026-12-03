@@ -4,3 +4,5 @@ node_modules/
 coverage/
 tmp/
 GEO_AUDIT_REPORT.md
+*.pem
+.mcp-publisher*

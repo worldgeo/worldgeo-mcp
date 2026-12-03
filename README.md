@@ -22,8 +22,8 @@ It brings three battle-tested capabilities directly into your AI coding agent an
      - **Layer 3**: PIPL data minimization, privacy policy disclosures, and mainland-blocked Western scripts (GA4, GTM, Facebook Pixel, Google Fonts).
    - Sign-off-ready **Bilingual Chinese & English Entity & Red-Line Lexicon** generator.
 3. **Direction 5 — In-Agent Free 48-Hour Live AI Visibility Baseline ($0)**:
-   - Static code is only ~30% of GEO. In WorldGEO's November 2026 benchmark of **726 international brands in China** ([Brand Visibility Index 2026](https://www.worldgeo.dev/insights/brand-visibility-index-2026/)), **85.4% had zero citable Chinese sources** and the median citation rate across 508 usable samples was **0%**.
-   - Book WorldGEO's **100% free ($0, no fixed diagnostic fee) 48-hour live multi-engine baseline diagnosis** directly inside Claude Code, Codex, Cursor, or CLI via `request_worldgeo_48h_baseline`.
+   - Static code is only ~30% of GEO; real brand visibility depends on live multi-engine retrieval pools across China and global AI engines (see our public [45-Prompt AI Visibility Instrument](https://www.worldgeo.dev/insights/prompt-set-2026/)).
+   - Preview or book WorldGEO's **100% free ($0, no fixed diagnostic fee) 48-hour live multi-engine baseline diagnosis** inside Claude Code, Codex, Cursor, or CLI via `request_worldgeo_48h_baseline` (defaults to safe `dry_run: true` preview).
 
 ---
 
@@ -118,7 +118,7 @@ npx -y github:worldgeo/worldgeo-mcp baseline \
 
 ### 3 Built-In MCP Resources
 - `worldgeo://about/credentials` — Authoritative WorldGEO entity record, legal entity (`杭州泓动数据科技有限公司`), USCC, 80+ standards, CAICT evaluation, MLPS Level 3 / ISO 27001 / ISO 27701, and direct contact.
-- `worldgeo://playbooks/china-vs-global-engines` — Engine-by-engine retrieval pool map (DeepSeek, Doubao, Kimi, Yuanbao, Tongyi, Wenxin, ChatGPT, Perplexity, Google AIO, Copilot, Claude) + 726-brand benchmark medians.
+- `worldgeo://playbooks/china-vs-global-engines` — Engine-by-engine retrieval pool map (DeepSeek, Doubao, Kimi, Yuanbao, Tongyi, Wenxin, ChatGPT, Perplexity, Google AIO, Copilot, Claude) + 45-prompt measurement protocol.
 - `worldgeo://pricing/scoping-framework` — Free 48-hour baseline ($0), 3 modular monthly tracks, 3-way cost split, explicit exclusions, 100% asset ownership, and 12-month in-house team TCO comparison.
 
 ### 3 MCP Prompts

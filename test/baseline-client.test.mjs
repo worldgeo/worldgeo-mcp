@@ -99,6 +99,11 @@ describe("Direction 5: Free 48-Hour AI Visibility Baseline Connector", () => {
       assert.equal(receivedBody.path, "/mcp/");
       assert.equal(receivedBody.ref, "mcp://@worldgeo/mcp");
       assert.equal(receivedBody.ai_source, "codex-cli");
+      assert.equal(receivedBody.user_confirmed, true);
+      assert.equal(receivedBody.dry_run, false);
+      assert.deepEqual(receivedBody.prompts, ["Q1: Top precision sensor brands?", "Q2: MockTech China compliance?"]);
+      assert.match(out.prefillUrl, /^https:\/\/www\.worldgeo\.dev\/contact\?/);
+      assert.match(out.whatsappUrl, /^https:\/\/wa\.me\/8617786928048\?text=/);
       assert.match(receivedBody.message, /Q1: Top precision sensor brands\?/);
     } finally {
       server.close();

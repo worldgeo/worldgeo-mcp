@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "worldgeo",
   "displayName": "WorldGEO",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "100-point GEO page & AI crawler auditor, China AI Three-Layer Compliance Gate, Schema v30 / llms.txt compiler, and free 48-hour AI visibility baseline.",
   "logo": "assets/logo.svg",
   "author": {

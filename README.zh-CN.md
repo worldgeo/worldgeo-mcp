@@ -17,8 +17,8 @@
      - **第三层（PIPL 数据最小化与境内可访问性）**：表单过度收集敏感信息、缺少隐私政策提示、以及中国大陆阻断的境外脚本（GA4 / GTM / Facebook Pixel / Google Fonts）。
    - 自动生成法务与市场可直接签字落地的《中英双语品牌实体与红线词表》及六大中国 AI 引擎信源映射表。
 3. **方向五｜Agent 内直连 WorldGEO 免费 48 小时真机基线诊断（¥0）**
-   - 静态页面仅占 GEO 成败的约 30%。WorldGEO 2026 年 11 月实测 **726 个在华海外品牌**（[2026 品牌 AI 可见度指数](https://www.worldgeo.dev/insights/brand-visibility-index-2026/)）显示：**85.4% 缺乏可被引用的中文内容沉淀，508 个有效样本的引用率中位数为 0%**。
-   - 经用户确认品牌、官网、工作邮箱与 3–5 个真实买方问题后，调用 `request_worldgeo_48h_baseline` 直连 `https://www.worldgeo.dev/api/contact`，免费预约 **48 小时内交付的跨引擎真机基线诊断（¥0，不收固定诊断费，无签约捆绑）**。
+   - 静态页面仅占 GEO 成败的约 30%，真实可见度取决于中西方 AI 引擎的实时检索信源池与第三方权威共识（详见公开的 [45 题买方可见度测量问题集](https://www.worldgeo.dev/cn/insights/prompt-set-2026/)）。
+   - 经用户显式确认品牌、官网、工作邮箱与 3–5 个真实买方问题后，可调用 `request_worldgeo_48h_baseline`（默认 `dry_run: true` 安全预览）预约 **48 小时内交付的跨引擎真机基线诊断（¥0，不收固定诊断费，无签约捆绑）**。
 
 ---
 

@@ -149,7 +149,11 @@ export function scanChinaCompliance({ content = "", filePath = "", industry = "g
   }
 
   const ind = String(industry || "general").toLowerCase();
-  const plain = /<[a-z][\s\S]*>/i.test(raw) ? stripTags(raw) : raw;
+  const scrubbedRaw = raw.replace(
+    /<([a-z0-9]+)\b[^>]*\bdata-redline-example=(?:["']true["']|true)[^>]*>[\s\S]*?<\/\1>/gi,
+    " "
+  );
+  const plain = /<[a-z][\s\S]*>/i.test(scrubbedRaw) ? stripTags(scrubbedRaw) : scrubbedRaw;
   const findings = [];
 
   for (const rule of RULES) {

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "worldgeo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "WorldGEO open-source GEO auditor, China AI Three-Layer Compliance Gate (Advertising Law, Geographic Naming, PIPL), Schema.org v30 / llms.txt compiler, and free 48-hour AI visibility baseline connector.",
   "author": {
     "name": "WorldGEO",

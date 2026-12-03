@@ -1,0 +1,23 @@
+{
+  "name": "worldgeo",
+  "displayName": "WorldGEO — GEO & China AI Compliance",
+  "version": "1.0.1",
+  "description": "100-point GEO static HTML & 23-crawler AI robots.txt auditor, China AI Three-Layer Compliance Gate, Schema.org v30 / llms.txt compiler, and optional 48-hour AI visibility baseline.",
+  "author": {
+    "name": "WorldGEO (Hangzhou Hongdong Data Technology Co., Ltd.)",
+    "email": "dylanford@worldgeo.dev",
+    "url": "https://www.worldgeo.dev/"
+  },
+  "homepage": "https://www.worldgeo.dev/mcp/",
+  "repository": "https://github.com/worldgeo/worldgeo-mcp",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "mcpServers": {
+    "worldgeo": {
+      "command": "npx",
+      "args": ["-y", "@worldgeo/mcp", "serve"]
+    }
+  },
+  "skills": "./skills/",
+  "commands": "./commands/"
+}

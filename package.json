@@ -1,12 +1,13 @@
 {
   "name": "@worldgeo/mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "mcpName": "dev.worldgeo/mcp",
   "description": "WorldGEO open-source MCP server, CLI & Claude Code / OpenAI Codex plugin for GEO (Generative Engine Optimization) auditing, China AI Three-Layer Compliance scanning, Schema.org v30 / llms.txt generation, and free 48-hour AI visibility baseline booking.",
   "type": "module",
   "main": "./src/mcp-server.mjs",
   "types": "./types/index.d.ts",
   "bin": {
-    "worldgeo-mcp": "./bin/worldgeo-mcp.mjs"
+    "worldgeo-mcp": "bin/worldgeo-mcp.mjs"
   },
   "exports": {
     ".": {
@@ -34,13 +35,19 @@
     ".antigravity-plugin/",
     ".codex-plugin/",
     ".claude-plugin/",
+    ".cursor-plugin/",
     ".mcp.json",
     "mcp.json",
     "mcp_config.json",
     "plugin.json",
+    "gemini-extension.json",
+    "glama.json",
     "server.json",
     "smithery.yaml",
+    "SKILL.md",
     "AGENTS.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
     "README.md",
     "README.zh-CN.md",
     "LICENSE"
@@ -80,7 +87,7 @@
   "homepage": "https://www.worldgeo.dev/mcp/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/worldgeo/worldgeo-mcp.git"
+    "url": "git+https://github.com/worldgeo/worldgeo-mcp.git"
   },
   "bugs": {
     "url": "https://github.com/worldgeo/worldgeo-mcp/issues",

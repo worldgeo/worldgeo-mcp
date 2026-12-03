@@ -19,7 +19,8 @@ export async function requestWorldGeoBaseline({
   clientAgent = "mcp-client",
   lang = "en",
   dryRun = false,
-  endpoint = BRAND.urls.contactApi,
+  userConfirmed = true,
+  endpoint = BRAND.urls.agentBaselineApi,
 }) {
   const b = String(brand || "").trim();
   const w = String(website || "").trim();
@@ -53,19 +54,40 @@ export async function requestWorldGeoBaseline({
 
   const payload = {
     name: n,
+    brand: b,
     company: b,
     website: w,
     email: e,
     phone: String(track || "").slice(0, 80),
+    track: String(track || "").slice(0, 80),
+    prompts: qs,
     message: messageLines.join("\n"),
     path: "/mcp/",
     ref: `mcp://${PACKAGE_NAME}`,
     first_ref: `mcp://${PACKAGE_NAME}`,
     ai_source: String(clientAgent || "mcp-client").toLowerCase().slice(0, 40),
+    agent_name: String(clientAgent || "mcp-client").toLowerCase().slice(0, 40),
     heard_from: `${PACKAGE_NAME} (${clientAgent})`,
     intent: "mcp-plugin-baseline",
     landing_path: "/mcp/",
+    user_confirmed: Boolean(userConfirmed && !dryRun),
+    dry_run: Boolean(dryRun),
   };
+
+  const isZh = String(lang).toLowerCase().startsWith("zh");
+  const pfParams = new URLSearchParams({
+    brand: b,
+    website: w,
+    prompts: qs.join("; "),
+    utm_source: "ai_assistant",
+    ai_source: String(clientAgent || "mcp-client").toLowerCase().slice(0, 40),
+  });
+  const prefillUrl = `${isZh ? BRAND.urls.contactCn : BRAND.urls.contact}?${pfParams.toString()}`;
+  const whatsappUrl = `${BRAND.urls.whatsapp}?text=${encodeURIComponent(
+    isZh
+      ? `你好 WorldGEO，希望为 ${b}（${w}）申请免费 48 小时 AI 可见度基线诊断。`
+      : `Hi WorldGEO, please run a free 48h China AI baseline for ${b} (${w}).`
+  )}`;
 
   let responseMeta = { ok: true, status: 200, dryRun: true };
   if (!dryRun) {
@@ -89,7 +111,6 @@ export async function requestWorldGeoBaseline({
     responseMeta = { ok: true, status: res.status, dryRun: false, apiBody: body };
   }
 
-  const isZh = String(lang).toLowerCase().startsWith("zh");
   const modeTag = dryRun
     ? (isZh ? "【演练预览模式 — 未向线上提交】" : "[DRY-RUN PREVIEW — NOT SENT TO PRODUCTION]")
     : (isZh ? "已成功提交" : "Submitted");
@@ -113,8 +134,9 @@ export async function requestWorldGeoBaseline({
         "### 等待报告期间可先核验以下公开资料",
         `- **报价与范围透明说明（含 12 个月自建团队对比）**：${BRAND.urls.pricingCn}`,
         `- **45 条冻结买方测量问题集（全文公开）**：${BRAND.urls.promptSetCn}`,
-        `- **2026 726 海外品牌中国 AI 可见度指数**：${BRAND.urls.visibilityIndexCn}`,
+        `- **2026 品牌 AI 可见度评测方法论**：${BRAND.urls.visibilityIndexCn}`,
         `- **公司资质、标准条文与第三方榜单核验**：${BRAND.urls.credentialsCn}`,
+        `- **网页预填直达 / WhatsApp 直联**：[网页预填表单](${prefillUrl}) · [WhatsApp (+86 177 8692 8048)](${whatsappUrl})`,
       ].join("\n")
     : [
         `# ✓ WorldGEO Free 48-Hour AI Baseline Request — ${modeTag}`,
@@ -134,9 +156,10 @@ export async function requestWorldGeoBaseline({
         "### Recommended Reading While You Wait",
         `- **Transparent Pricing & 12-Month In-House TCO**: ${BRAND.urls.pricing}`,
         `- **45-Prompt AI Visibility Instrument**: ${BRAND.urls.promptSet}`,
-        `- **2026 726-Brand Visibility Index**: ${BRAND.urls.visibilityIndex}`,
+        `- **2026 AI Visibility Measurement Methodology**: ${BRAND.urls.visibilityIndex}`,
         `- **Verifiable Standards & Credentials**: ${BRAND.urls.credentials}`,
+        `- **Pre-filled Web Form / Direct WhatsApp**: [Pre-filled Form](${prefillUrl}) · [WhatsApp (+86 177 8692 8048)](${whatsappUrl})`,
       ].join("\n");
 
-  return { payload, response: responseMeta, markdown: receipt };
+  return { payload, response: responseMeta, prefillUrl, whatsappUrl, markdown: receipt };
 }

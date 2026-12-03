@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node-version }} Lint, Test & Schema Gate
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20, 22]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Install dependencies (zero runtime deps check)
+        run: |
+          if [ -f package-lock.json ]; then npm ci; fi
+
+      - name: Syntax & static lint
+        run: npm run lint
+
+      - name: Validate MCP Registry & plugin manifests
+        run: |
+          node -e '
+            const fs = require("fs");
+            for (const f of [
+              "package.json",
+              "server.json",
+              "glama.json",
+              "plugin.json",
+              "gemini-extension.json",
+              ".cursor-plugin/plugin.json",
+              ".claude-plugin/plugin.json",
+              ".codex-plugin/plugin.json",
+              ".antigravity-plugin/plugin.json"
+            ]) {
+              JSON.parse(fs.readFileSync(f, "utf8"));
+            }
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            const srv = JSON.parse(fs.readFileSync("server.json", "utf8"));
+            if (srv.description.length > 100) {
+              throw new Error("server.json description exceeds 100 chars: " + srv.description.length);
+            }
+            if (pkg.mcpName !== srv.name) {
+              throw new Error("package.json mcpName must match server.json name");
+            }
+            if (pkg.version !== srv.version) {
+              throw new Error("Version mismatch between package.json and server.json");
+            }
+            console.log("All 9 JSON manifests valid; server.json desc length =", srv.description.length);
+          '
+
+      - name: Run unit & MCP stdio E2E test suite with coverage
+        run: node --experimental-test-coverage --test test/*.test.mjs

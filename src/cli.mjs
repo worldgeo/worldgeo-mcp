@@ -174,8 +174,9 @@ export async function runCli(argv) {
         notes: flags.notes || "",
         clientAgent: flags.agent || "worldgeo-cli",
         lang: flags.lang || "en",
-        dryRun: Boolean(flags["dry-run"]),
-        endpoint: process.env.WORLDGEO_CONTACT_API || BRAND.urls.contactApi,
+        dryRun: flags["dry-run"] ? true : !flags.live,
+        userConfirmed: Boolean(flags.live),
+        endpoint: process.env.WORLDGEO_CONTACT_API || BRAND.urls.agentBaselineApi,
       });
       console.log(flags.json ? JSON.stringify(out, null, 2) : out.markdown);
       return;
